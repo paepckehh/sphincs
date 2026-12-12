@@ -9,7 +9,8 @@
 > tests. It has not been externally audited, so read its README before relying
 > on it.
 >
-> Likewise, this repository is **not** SLH-DSA and not wire-compatible with it.
+> Likewise, this repository is **intentionally not** SLH-DSA or FIPS 205: it is
+> **on purpose not wire-compatible** with them, and no compatibility is planned.
 > See [NIST post-quantum status](#-nist-post-quantum-status) below.
 
 <div align="center">
