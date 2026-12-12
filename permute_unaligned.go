@@ -1,4 +1,4 @@
-//go:build i386 || amd64 || arm64 || ppc64le || s390x
+//go:build 386 || amd64 || arm64 || ppc64le
 
 package sphincs
 

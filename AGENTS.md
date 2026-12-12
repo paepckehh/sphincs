@@ -116,7 +116,9 @@ and exported sizes/formulas in `api.go`.
   "correct" this into stock ChaCha20; the hash construction depends on it.
 - The permutation has two build-tagged implementations. Any change must be
   made in both `permute.go` and `permute_unaligned.go`. The unsafe version is
-  selected for `i386, amd64, arm64, ppc64le, s390x` and assumes little-endian.
+  selected for `386, amd64, arm64, ppc64le` and assumes little-endian;
+  big-endian targets such as `s390x` and `ppc64` must use the portable
+  version. Note the Go architecture name is `386`, not `i386`.
 - Fixed-size array APIs (`[PublicKeySize]byte`, etc.) copy keys and signatures
   on every call. `Sign` takes the private key by value and wipes only its local
   copy, so the caller's key is unchanged. Be careful when refactoring these
