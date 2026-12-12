@@ -1,3 +1,19 @@
+> [!IMPORTANT]
+> **📌 Update 2026-12 — if you are searching in the wake of recent events, you are right here.**
+> Do **not** jump on ML-DSA (FIPS 204). Go for **SLH-DSA (FIPS 205)**, the
+> stateless hash-based standard.
+>
+> For Go, use **[trailofbits/go-slh-dsa](https://github.com/trailofbits/go-slh-dsa)**.
+> Note carefully: that implementation is, **on purpose**, not a FIPS-compliant
+> one. It states it was "developed with reference to FIPS 205" and ships with an
+> explicit *"has not been externally audited. Use at your own risk"* disclaimer.
+> "FIPS compliant" is a status conferred by CMVP module validation, not something
+> a source-only Go implementation can claim. Read its README and release notes
+> before relying on it.
+>
+> Likewise, this repository is **not** SLH-DSA and not wire-compatible with it.
+> See [NIST post-quantum status](#-nist-post-quantum-status) below.
+
 <div align="center">
 
 <picture>
