@@ -19,6 +19,7 @@ func testMessage(tag byte) [MessageSize]byte {
 }
 
 func TestSizes(t *testing.T) {
+	t.Parallel()
 	if PublicKeySize != 1056 {
 		t.Fatalf("PublicKeySize = %d, want 1056", PublicKeySize)
 	}
@@ -34,6 +35,7 @@ func TestSizes(t *testing.T) {
 }
 
 func TestKeyDerivation(t *testing.T) {
+	t.Parallel()
 	pk1, sk1 := GenerateKey(testSeed(1))
 	pk2, sk2 := GenerateKey(testSeed(1))
 	pk3, _ := GenerateKey(testSeed(2))
@@ -50,6 +52,7 @@ func TestKeyDerivation(t *testing.T) {
 }
 
 func TestSignVerify(t *testing.T) {
+	t.Parallel()
 	seed := testSeed(7)
 	pk, sk := GenerateKey(seed)
 	msg := testMessage(3)
@@ -60,6 +63,7 @@ func TestSignVerify(t *testing.T) {
 	}
 
 	t.Run("tampered message", func(t *testing.T) {
+		t.Parallel()
 		bad := msg
 		bad[0] ^= 1
 		if Verify(pk, bad, sig) {
@@ -68,11 +72,25 @@ func TestSignVerify(t *testing.T) {
 	})
 
 	t.Run("tampered signature", func(t *testing.T) {
-		for _, off := range []int{0, messageHashSeedBytes, messageHashSeedBytes + leafIndexBytes, SignatureSize - 1} {
+		t.Parallel()
+		offsets := []struct {
+			name string
+			off  int
+		}{
+			{"R", 0},
+			{"leaf index", messageHashSeedBytes},
+			{"HORST level10", messageHashSeedBytes + leafIndexBytes},
+			{"HORST secret key", messageHashSeedBytes + leafIndexBytes + 64*hashSize},
+			{"HORST auth path", messageHashSeedBytes + leafIndexBytes + 64*hashSize + horstSkBytes},
+			{"WOTS signature", messageHashSeedBytes + leafIndexBytes + horstSigBytes},
+			{"auth path", messageHashSeedBytes + leafIndexBytes + horstSigBytes + wotsSigBytes},
+			{"last byte", SignatureSize - 1},
+		}
+		for _, tc := range offsets {
 			bad := sig
-			bad[off] ^= 1
+			bad[tc.off] ^= 1
 			if Verify(pk, msg, bad) {
-				t.Fatalf("tampered signature accepted at offset %d", off)
+				t.Fatalf("tampered %s accepted at offset %d", tc.name, tc.off)
 			}
 		}
 	})
@@ -89,6 +107,7 @@ func TestSignVerify(t *testing.T) {
 	})
 
 	t.Run("wrong key", func(t *testing.T) {
+		t.Parallel()
 		otherPK, _ := GenerateKey(testSeed(8))
 		if Verify(otherPK, msg, sig) {
 			t.Fatal("signature accepted under a different public key")
@@ -97,6 +116,7 @@ func TestSignVerify(t *testing.T) {
 }
 
 func TestSignDeterministic(t *testing.T) {
+	t.Parallel()
 	_, sk := GenerateKey(testSeed(11))
 	msg := testMessage(5)
 	before := sk
@@ -116,6 +136,7 @@ func TestSignDeterministic(t *testing.T) {
 }
 
 func TestWotsBaseWChecksum(t *testing.T) {
+	t.Parallel()
 	var zero [hashSize]byte
 	basew := wotsBaseW(&zero)
 	for i := 0; i < wotsL1; i++ {

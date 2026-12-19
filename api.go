@@ -29,9 +29,8 @@ func GenerateKey(psrnd [SeedTokenSize]byte) ([PublicKeySize]byte, [PrivateKeySiz
 	var publicKey [PublicKeySize]byte
 	privateKey := psrnd
 	copy(publicKey[:nMasks*hashSize], privateKey[seedBytes:])
-	// Initialization of top-subtree address.
+	// Top-subtree address.
 	a := leafaddr{level: nLevels - 1, subtree: 0, subleaf: 0}
-	// Construct top subtree.
 	treehash(publicKey[nMasks*hashSize:], subtreeHeight, privateKey[:], &a, publicKey[:])
 	return publicKey, privateKey
 }

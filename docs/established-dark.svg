@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 190" role="img" aria-labelledby="title desc">
-  <title id="title">sphincs: established in 2022, 4+ years and 28+ tagged releases of continuous development</title>
-  <desc id="desc">A wide banner with a 2022 badge, a four-year timeline from 2022 to 2026, release markers, and badges for 4+ years, 28+ releases, and continuous development.</desc>
+  <title id="title">sphincs: established in 2022, 4+ years and 40+ tagged releases of continuous development</title>
+  <desc id="desc">A wide banner with a 2022 badge, a four-year timeline from 2022 to 2026, release markers, and badges for 4+ years, 40+ releases, and continuous development.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0b1120"/>
@@ -59,7 +59,7 @@
     <rect x="330" y="106" width="96" height="26" rx="13" fill="#111c33" stroke="#1e3a8a"/>
     <text x="378" y="123" fill="#93c5fd" text-anchor="middle">4+ YEARS</text>
     <rect x="434" y="106" width="112" height="26" rx="13" fill="#111c33" stroke="#1e3a8a"/>
-    <text x="490" y="123" fill="#93c5fd" text-anchor="middle">28+ RELEASES</text>
+    <text x="490" y="123" fill="#93c5fd" text-anchor="middle">40+ RELEASES</text>
     <rect x="554" y="106" width="214" height="26" rx="13" fill="#1b1533" stroke="#4c1d95"/>
     <text x="661" y="123" fill="#c4b5fd" text-anchor="middle">CONTINUOUS DEVELOPMENT</text>
   </g>

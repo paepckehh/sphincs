@@ -126,12 +126,12 @@ and exported sizes/formulas in `api.go`.
 - Private intermediates are cleared with `clear()` or best-effort wiping before
   return. This is not a hard guarantee against copies made by the runtime or OS.
   Avoid introducing data-dependent branches in hash/verify paths.
-- `go.mod` requires Go 1.27.2; CI uses `go-version-file: go.mod` so the toolchain
+- `go.mod` requires Go 1.27.4; CI uses `go-version-file: go.mod` so the toolchain
   tracks the module instead of drifting. `CGO_ENABLED=0` is set in CI.
 - `golang.yml` and `codeql.yml` both target `main`. The default/working branch
   is `main`.
-- Only `github.com/zeebo/blake3` is a direct dependency (`cpuid` is indirect).
-  Prefer the standard library and avoid adding dependencies.
+- Only `github.com/zeebo/blake3` is a direct dependency (`golang.org/x/sys` is
+  indirect). Prefer the standard library and avoid adding dependencies.
 - `wotsW` is a compile-time constant (16), so there is only one base-w encoding
   path. `wotsBaseW` is shared by signing and verification to prevent drift.
 - `Verify` derives the auth-path bit index from `subtreeHeight`
@@ -140,7 +140,7 @@ and exported sizes/formulas in `api.go`.
   2026). When NIST publishes or finalizes a document, update that section, its
   "current as of" date, and the primary-document table. Never describe this
   library as SLH-DSA, FIPS 205 compliant, or wire-compatible with SPHINCS+.
-- The established banner states `4+ years` and `28+ tagged releases`. Refresh
+- The established banner states `4+ years` and `40+ tagged releases`. Refresh
   those numbers (and the light/dark SVGs together) when the release line moves.
 
 ## Conventions
@@ -159,4 +159,4 @@ and exported sizes/formulas in `api.go`.
 Repository tags follow patch bumps of `v0.1.x`. Releases in the history are
 prepared by updating dependencies/`go.mod`, updating this file and `README.md`,
 committing, tagging `v0.1.<N+1>`, and pushing commits and tags to `origin`.
-The current release line is `v0.1.43`.
+The current release line is `v0.1.44`.

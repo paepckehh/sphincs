@@ -31,14 +31,14 @@ with a three-function API: `GenerateKey`, `Sign`, `Verify`.
 [![Go Reference](https://pkg.go.dev/badge/paepcke.de/sphincs.svg)](https://pkg.go.dev/paepcke.de/sphincs)
 [![Go Build](https://github.com/paepckehh/sphincs/actions/workflows/golang.yml/badge.svg)](https://github.com/paepckehh/sphincs/actions/workflows/golang.yml)
 [![License](https://img.shields.io/github/license/paepckehh/sphincs)](https://github.com/paepckehh/sphincs/blob/main/LICENSE)
-[![Go Version](https://img.shields.io/badge/go-1.27.2-00ADD8)](https://go.dev/dl/)
+[![Go Version](https://img.shields.io/badge/go-1.27.4-00ADD8)](https://go.dev/dl/)
 
 `go get paepcke.de/sphincs`
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/established-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/established-light.svg">
-  <img src="docs/established-light.svg" alt="sphincs: established in 2022, 4+ years and 28+ tagged releases of continuous development" width="100%">
+  <img src="docs/established-light.svg" alt="sphincs: established in 2022, 4+ years and 40+ tagged releases of continuous development" width="100%">
 </picture>
 
 </div>

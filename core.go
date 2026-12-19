@@ -126,7 +126,7 @@ func computeAuthpathWots(root *[hashSize]byte, authpath []byte, a *leafaddr, sk,
 		lTree(tree[(1<<subtreeHeight)*hashSize+ta.subleaf*hashSize:], pk[ta.subleaf*wotsL*hashSize:], masks)
 	}
 	level := 0
-	for i := 1 << subtreeHeight; i > 0; i >>= 1 {
+	for i := 1 << subtreeHeight; i > 1; i >>= 1 {
 		for j := 0; j < i; j += 2 {
 			hashH2nnMask(tree[(i>>1)*hashSize+(j>>1)*hashSize:],
 				tree[i*hashSize+j*hashSize:], masks[2*(wotsLogL+level)*hashSize:])

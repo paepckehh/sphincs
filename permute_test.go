@@ -22,6 +22,7 @@ func permuteRefLE(buf *[64]byte) {
 // TestPermuteMatchesLittleEndianReference pins the selected chachaPermute to
 // the little-endian reference definition on little-endian hosts.
 func TestPermuteMatchesLittleEndianReference(t *testing.T) {
+	t.Parallel()
 	probe := [4]byte{1, 0, 0, 0}
 	if binary.NativeEndian.Uint32(probe[:]) != 1 {
 		t.Skip("host is not little-endian; reference definition does not apply")
@@ -46,6 +47,7 @@ func TestPermuteMatchesLittleEndianReference(t *testing.T) {
 // targets such as s390x and ppc64 must fall back to the portable,
 // explicitly little-endian implementation in permute.go.
 func TestPermuteBuildSelection(t *testing.T) {
+	t.Parallel()
 	cases := []struct {
 		goos, goarch string
 		wantUnsafe   bool

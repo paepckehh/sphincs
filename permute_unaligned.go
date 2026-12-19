@@ -4,7 +4,7 @@ package sphincs
 
 import "unsafe"
 
-// chachaPermute ...
+// chachaPermute applies doRounds directly to the little-endian host words.
 func chachaPermute(x *[64]byte) {
 	doRounds((*[16]uint32)(unsafe.Pointer(x)))
 }
