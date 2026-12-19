@@ -52,6 +52,7 @@ func horstSign(sig []byte, pk *[hashSize]byte, seed *[horstSeedBytes]byte, masks
 			idx = (idx - 1) / 2
 		}
 	}
+	clear(sk[:])
 	copy(pk[0:hashSize], tree[0:hashSize])
 }
 

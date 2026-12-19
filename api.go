@@ -64,6 +64,7 @@ func Sign(tsk [PrivateKeySize]byte, message [MessageSize]byte) [SignatureSize]by
 		copy(pk[:nMasks*hashSize], tsk[seedBytes:])
 		treehash(pk[nMasks*hashSize:], subtreeHeight, tsk[:], &a, pk)
 		mh = blake3.Sum512(slices.Concat(scratch[:messageHashSeedBytes+PublicKeySize], message[:]))
+		clear(rnd[:])
 	}
 
 	// Use unique value $d$ for HORST address.
@@ -90,6 +91,7 @@ func Sign(tsk [PrivateKeySize]byte, message [MessageSize]byte) [SignatureSize]by
 		a.subtree >>= subtreeHeight
 	}
 	clear(tsk[:])
+	clear(seed[:])
 	return sm
 }
 
@@ -106,6 +108,10 @@ func Verify(tpk [PublicKeySize]byte, message [MessageSize]byte, signature [Signa
 	sigp := signature[messageHashSeedBytes:]
 	for i := range uint64(leafIndexBytes) {
 		leafidx |= uint64(sigp[i]) << (8 * i)
+	}
+	// Sign only emits leaf indices below 2^60; reject the unused top bits.
+	if leafidx > leafIndexMask {
+		return false
 	}
 
 	horstVerify(root[:], sigp[leafIndexBytes:], tpk[:], mh[:])

@@ -57,6 +57,7 @@ func genLeafWots(leaf, masks, sk []byte, a *leafaddr) {
 	var pk [wotsL * hashSize]byte
 	generateSeed(seed[:], sk, a)
 	wotsPkgen(pk[:], seed[:], masks)
+	clear(seed[:])
 	lTree(leaf, pk[:], masks)
 }
 
@@ -120,6 +121,7 @@ func computeAuthpathWots(root *[hashSize]byte, authpath []byte, a *leafaddr, sk,
 	for ta.subleaf = 0; ta.subleaf < 1<<subtreeHeight; ta.subleaf++ {
 		wotsPkgen(pk[ta.subleaf*wotsL*hashSize:], seed[ta.subleaf*seedBytes:], masks)
 	}
+	clear(seed[:])
 	for ta.subleaf = 0; ta.subleaf < 1<<subtreeHeight; ta.subleaf++ {
 		lTree(tree[(1<<subtreeHeight)*hashSize+ta.subleaf*hashSize:], pk[ta.subleaf*wotsL*hashSize:], masks)
 	}

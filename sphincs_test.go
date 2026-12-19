@@ -77,6 +77,17 @@ func TestSignVerify(t *testing.T) {
 		}
 	})
 
+	t.Run("non-canonical leaf index", func(t *testing.T) {
+		t.Parallel()
+		for _, bit := range []uint{60, 61, 62, 63} {
+			bad := sig
+			bad[messageHashSeedBytes+bit/8] ^= 1 << (bit % 8)
+			if Verify(pk, msg, bad) {
+				t.Fatalf("signature accepted with leaf index bit %d set", bit)
+			}
+		}
+	})
+
 	t.Run("wrong key", func(t *testing.T) {
 		otherPK, _ := GenerateKey(testSeed(8))
 		if Verify(otherPK, msg, sig) {
